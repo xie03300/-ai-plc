@@ -1,0 +1,22 @@
+# 构建产物
+Ui/bin/
+Ui/obj/
+Installer/output/
+*.user
+*.suo
+.vs/
+
+# 用户私密配置(任何情况下都不要提交)
+settings.json
+license.key
+agent-audit.log
+sessions/
+
+# 博途工程文件
+*.ap15
+*.ap16
+*.ap17
+*.ap18
+*.ap19
+*.ap20
+*.ap21
