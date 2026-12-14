@@ -1,0 +1,42 @@
+禁止收费声明 / No-Resale Notice
+================================
+
+一、中文
+--------
+
+本项目（AI编写PLC程序 / LogicVerse 逻域，下称「本项目」）永久免费开源。
+
+1. 本项目及其任何衍生版本，均不得用于向他人收取费用。禁止的行为包括但不限于：
+   - 售卖本项目源码、编译产物、安装包、镜像包、整合包；
+   - 售卖激活码、卡密、注册码、授权，或以「代激活」「代解码」名义收费；
+   - 付费预装、付费分发、付费下载链接、网盘收费分享；
+   - 将本项目作为付费课程、付费社群、付费咨询的唯一交付物；
+   - 以「技术支持」「代部署」「二次封装」等名义变相收费。
+2. 任何人均可自由使用、修改、合并、发布本项目（遵守 MIT 协议），但**不得以此牟利**。
+3. 发现违规收费行为，作者保留以下权利：追究相应法律责任、向销售平台举报并要求下架、公开说明违规渠道。
+4. 如果你是**付费**获得本软件的，说明你遇到了违规倒卖：请立即要求退款，并在本仓库 Issues 中举报售卖渠道。
+
+二、English
+----------
+
+This project (AI编写PLC程序 / LogicVerse, "the Project") is free and open source, forever.
+
+1. Neither the Project nor any derivative may be used to charge others. Prohibited acts include, but are not limited to:
+   - selling the source code, builds, installers, mirrors or bundled packages;
+   - selling activation codes, license keys, or charging for "activation services";
+   - paid pre-installation, paid distribution, paid download links, paid file-sharing;
+   - using the Project as the sole deliverable of a paid course, paid community or paid consulting;
+   - disguised fees such as "paid support", "paid deployment" or "repackaging services".
+2. Everyone may use, modify, merge and publish the Project under the MIT License, but **must not profit from it**.
+3. The author reserves the right to take legal action, report violating sellers to their platforms for takedown, and publicly disclose such channels.
+4. If you **paid** for this software, you were sold it illegally: demand a refund and report the seller in this repository's Issues.
+
+三、说明 / Note
+---------------
+
+本声明是对本项目分发方式的明确表态，不改变 [LICENSE](LICENSE) 中 MIT 协议授予的权利；
+若本声明与 MIT 协议在个别司法辖区产生冲突，以当地法律为准。
+
+This notice states the author's clear position on distribution and does not alter the rights
+granted by the MIT License in [LICENSE](LICENSE). Where a conflict arises in a specific
+jurisdiction, local law prevails.
