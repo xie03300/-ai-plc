@@ -1,0 +1,64 @@
+<Window x:Class="TiaOpennessController.Ui.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AI 设置" Height="470" Width="560"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#F5F6F8">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="填写你自己的 AI 接口" FontSize="18" FontWeight="SemiBold" />
+
+        <Border x:Name="FirstRunHint" Grid.Row="1" Background="#EAF2FF" CornerRadius="4" Padding="10" Margin="0,10,0,0"
+                Visibility="Collapsed">
+            <TextBlock TextWrapping="Wrap" Foreground="#1F4E9C"
+                       Text="第一次使用需要配置一个 AI 接口。本软件不内置任何人的 Key,每个使用者填写自己的即可。推荐 DeepSeek:注册后在控制台创建 API Key,地址和模型已自动填好。" />
+        </Border>
+
+        <StackPanel Grid.Row="2" Margin="0,16,0,0">
+            <TextBlock Text="常用服务商" Margin="0,0,0,4" Foreground="#555555" />
+            <ComboBox x:Name="PresetBox" Height="28" SelectionChanged="PresetBox_SelectionChanged">
+                <ComboBoxItem Content="DeepSeek(推荐)" Tag="deepseek" />
+                <ComboBoxItem Content="OpenAI" Tag="openai" />
+                <ComboBoxItem Content="阿里云百炼 · 通义千问" Tag="dashscope" />
+                <ComboBoxItem Content="智谱 GLM" Tag="glm" />
+                <ComboBoxItem Content="自定义" Tag="custom" />
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,12,0,0">
+            <TextBlock Text="接口地址" Margin="0,0,0,4" Foreground="#555555" />
+            <TextBox x:Name="BaseUrlBox" Height="28" VerticalContentAlignment="Center" FontFamily="Consolas" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,12,0,0">
+            <TextBlock Text="模型名称" Margin="0,0,0,4" Foreground="#555555" />
+            <TextBox x:Name="ModelBox" Height="28" VerticalContentAlignment="Center" FontFamily="Consolas" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Margin="0,12,0,0">
+            <TextBlock Text="API Key" Margin="0,0,0,4" Foreground="#555555" />
+            <PasswordBox x:Name="KeyBox" Height="28" VerticalContentAlignment="Center" FontFamily="Consolas" />
+            <TextBlock Text="Key 只保存在本机(%APPDATA%\LogicVerse),并用当前 Windows 账户加密。"
+                       FontSize="11" Foreground="#888888" Margin="0,6,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <TextBlock x:Name="TestResultText" Grid.Row="6" Margin="0,10,0,0" TextWrapping="Wrap" Foreground="#666666" />
+
+        <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="TestButton" Content="测试连接" Width="100" Height="30" Click="TestButton_Click" />
+            <Button x:Name="SaveButton" Content="保存" Width="90" Height="30" Margin="10,0,0,0" IsDefault="True" Click="SaveButton_Click" />
+            <Button x:Name="CancelButton" Content="取消" Width="90" Height="30" Margin="10,0,0,0" IsCancel="True" Click="CancelButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

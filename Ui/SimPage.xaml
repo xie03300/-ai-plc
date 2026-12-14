@@ -1,0 +1,277 @@
+<UserControl x:Class="TiaOpennessController.Ui.SimPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Microsoft YaHei UI" FontSize="13">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SimInk" Color="#1F2328" />
+        <SolidColorBrush x:Key="SimMuted" Color="#6B7280" />
+        <SolidColorBrush x:Key="SimHairline" Color="#E5E7EB" />
+        <SolidColorBrush x:Key="SimAccent" Color="#2563EB" />
+        <SolidColorBrush x:Key="SimSurface" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="SimCurrentLine" Color="#EFF4FF" />
+        <SolidColorBrush x:Key="SimCodeBg" Color="#FAFBFC" />
+
+        <!-- 输入开关 -->
+        <Style x:Key="SimSwitch" TargetType="ToggleButton">
+            <Setter Property="Width" Value="40" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid>
+                            <Border x:Name="Track" CornerRadius="11" Background="#E2E5EA" />
+                            <Border x:Name="Knob" Width="18" Height="18" CornerRadius="9" Background="White"
+                                    HorizontalAlignment="Left" Margin="2,0,0,0" RenderTransformOrigin="0.5,0.5">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="3" ShadowDepth="1" Direction="270" Opacity="0.18" />
+                                </Border.Effect>
+                                <Border.RenderTransform>
+                                    <TranslateTransform X="0" />
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="{StaticResource SimAccent}" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Knob"
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                             To="18" Duration="0:0:0.18">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Knob"
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                             To="0" Duration="0:0:0.16" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 代码行:当前扫描行用左侧细色条 + 浅底,不用整块高亮 -->
+        <DataTemplate x:Key="SimLineTemplate">
+            <Border x:Name="Bg" Background="Transparent" CornerRadius="3">
+                <Grid Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3" />
+                        <ColumnDefinition Width="42" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="Bar" Grid.Column="0" Margin="0,1,4,1" CornerRadius="1.5"
+                            Background="{StaticResource SimAccent}" Opacity="0" />
+                    <TextBlock Grid.Column="1" Text="{Binding Number}" Foreground="#9AA1AB" FontSize="11.5"
+                               HorizontalAlignment="Right" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="2" Text="{Binding Text}" FontFamily="Consolas" FontSize="12.5"
+                               Foreground="{StaticResource SimInk}" TextWrapping="NoWrap" />
+                </Grid>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                    <Setter TargetName="Bg" Property="Background" Value="{StaticResource SimCurrentLine}" />
+                    <Setter TargetName="Bar" Property="Opacity" Value="1" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <Style x:Key="SimLineItem" TargetType="ListBoxItem">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 主操作:运行/暂停,页面里唯一的实心强调色 -->
+        <Style x:Key="SimPrimary" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource SimAccent}" />
+            <Setter Property="BorderBrush" Value="{StaticResource SimAccent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}"
+                                RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3B7BF0" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B7BF0" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1D4ED8" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 右栏分组标题 -->
+        <Style x:Key="SimSectionLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource SimInk}" />
+        </Style>
+
+        <Style x:Key="SimSectionHint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{StaticResource SimMuted}" />
+            <Setter Property="Margin" Value="0,3,0,8" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 页头:标题在左,运行状态在右 -->
+        <Grid Grid.Row="0" Margin="2,0,2,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="演练" FontSize="18" FontWeight="SemiBold"
+                           Foreground="{StaticResource SimInk}" />
+                <TextBlock Text="让这段 SCL 在软件里先跑起来:拨输入开关、看输出亮灭,单步时逐行高亮。"
+                           FontSize="12" Foreground="{StaticResource SimMuted}" Margin="0,4,0,0" />
+            </StackPanel>
+            <TextBlock x:Name="SimHeaderText" Grid.Column="1" VerticalAlignment="Bottom"
+                       FontSize="11.5" Foreground="{StaticResource SimMuted}" Margin="16,0,0,0"
+                       Text="还没有装载代码" />
+        </Grid>
+
+        <!-- 工具条:直接摆在页面底色上,只用一条细线收口 -->
+        <Border Grid.Row="1" BorderBrush="{StaticResource SimHairline}" BorderThickness="0,0,0,1"
+                Padding="0,0,0,12" Margin="0,0,0,12">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="RunButton" Content="运行" Width="76" Height="30" Style="{StaticResource SimPrimary}" Click="RunButton_Click" />
+                    <Button x:Name="StepButton" Content="单步" Width="68" Height="30" Margin="8,0,0,0"
+                            Click="StepButton_Click" ToolTip="执行一个完整的扫描周期,并逐行高亮" />
+                    <Button x:Name="ResetButton" Content="复位" Width="68" Height="30" Margin="8,0,0,0"
+                            Click="ResetButton_Click" />
+                    <Button x:Name="ReloadButton" Content="载入当前代码" Width="112" Height="30" Margin="8,0,0,0"
+                            Click="ReloadButton_Click"
+                            ToolTip="从「编写」页或「陪学」页重新读取代码" />
+                    <Border Width="1" Height="18" Background="{StaticResource SimHairline}" Margin="16,0" />
+                    <ComboBox x:Name="SpeedBox" Width="100" Height="28" VerticalAlignment="Center"
+                              SelectionChanged="SpeedBox_SelectionChanged" ToolTip="扫描周期" />
+                    <ComboBox x:Name="ExampleBox" Width="164" Height="28" Margin="8,0,0,0" VerticalAlignment="Center"
+                              SelectionChanged="ExampleBox_SelectionChanged" ToolTip="没有代码时可以先看示例" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 工作区:一整块白面,中间一条竖细线分区 -->
+        <Border Grid.Row="2" Background="{StaticResource SimSurface}" CornerRadius="8"
+                BorderBrush="{StaticResource SimHairline}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1" />
+                    <ColumnDefinition Width="320" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 左:代码 -->
+                <DockPanel Grid.Column="0">
+                    <Border DockPanel.Dock="Top" Padding="16,11"
+                            BorderBrush="{StaticResource SimHairline}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="代码" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource SimInk}" />
+                                <TextBlock x:Name="SimCodeHint" Text="浅蓝底 = 本次扫描执行到的行"
+                                           FontSize="11.5" Foreground="{StaticResource SimMuted}"
+                                           Margin="10,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Button x:Name="EditToggleButton" Content="自己写" Width="68" Height="26"
+                                    FontSize="12" Padding="10,0" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Click="EditToggleButton_Click"
+                                    ToolTip="在这里直接编写或修改 SCL,写完点&quot;完成&quot;就能用动画演练" />
+                        </Grid>
+                    </Border>
+                    <Grid>
+                        <ListBox x:Name="SimCodeList" BorderThickness="0" Background="Transparent" Padding="8,8"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                 ItemContainerStyle="{StaticResource SimLineItem}"
+                                 ItemTemplate="{StaticResource SimLineTemplate}" />
+                        <TextBox x:Name="SimCodeEditor" Visibility="Collapsed" BorderThickness="0" Padding="16,10"
+                                 Background="{StaticResource SimCodeBg}" FontFamily="Consolas" FontSize="12.5"
+                                 AcceptsReturn="True" AcceptsTab="True" TextWrapping="NoWrap"
+                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" />
+                        <TextBlock x:Name="EmptyHint" IsHitTestVisible="False" Margin="20,18" TextWrapping="Wrap"
+                                   FontSize="12" LineHeight="20" Foreground="#8B939D"
+                                   Text="还没有可以演练的代码。&#x000A;&#x000A;先在「编写」页生成一段,或在右上角选一个示例。&#x000A;也可以点右上角「自己写」,直接写一段 SCL。" />
+                    </Grid>
+                </DockPanel>
+
+                <Border Grid.Column="1" Background="{StaticResource SimHairline}" />
+
+                <!-- 右:输入 / 输出 / 内部变量 -->
+                <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Padding="16,12,16,12">
+                    <StackPanel>
+                        <TextBlock Text="输入" Style="{StaticResource SimSectionLabel}" />
+                        <TextBlock Text="开关拨动,数字可改或点 − / +" Style="{StaticResource SimSectionHint}" />
+                        <StackPanel x:Name="SimInputPanel" />
+
+                        <Border Height="1" Background="{StaticResource SimHairline}" Margin="0,12,0,12" />
+
+                        <TextBlock Text="输出" Style="{StaticResource SimSectionLabel}" />
+                        <TextBlock Text="亮起表示 TRUE" Style="{StaticResource SimSectionHint}" />
+                        <WrapPanel x:Name="SimOutputPanel" />
+
+                        <Border Height="1" Background="{StaticResource SimHairline}" Margin="0,12,0,12" />
+
+                        <TextBlock Text="内部变量 / 定时器" Style="{StaticResource SimSectionLabel}" />
+                        <TextBlock Text="定时器、计数器与中间变量的当前值" Style="{StaticResource SimSectionHint}" />
+                        <StackPanel x:Name="SimStatePanel" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- 底部状态:一行等宽提示,不再用色块卡片 -->
+        <TextBlock x:Name="SimStatusText" Grid.Row="3" TextWrapping="Wrap" FontFamily="Consolas"
+                   FontSize="12" Foreground="{StaticResource SimMuted}" LineHeight="18"
+                   Margin="2,10,2,0" Text="装载代码后这里会显示解析结果。" />
+    </Grid>
+</UserControl>
