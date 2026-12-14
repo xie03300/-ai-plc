@@ -10,6 +10,10 @@
 ![.NET](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)
 ![Free](https://img.shields.io/badge/price-永久免费-red)
 
+> **🐞 发现 Bug 或有建议？** 请在本仓库提 [Issue](https://github.com/xie03300/-ai-plc/issues)，或联系 QQ：**2811143133**
+>
+> **Found a bug or have a suggestion?** Open an [Issue](https://github.com/xie03300/-ai-plc/issues), or reach me on QQ: **2811143133**
+
 ---
 
 > ## ⚠️ 禁止收费声明
